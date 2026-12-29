@@ -411,7 +411,15 @@ class StudentPortalService:
                 and item.course_slug in course_slugs
                 and (item.class_id is None or item.class_id in class_ids)
             ]
-            return sorted(items, key=lambda item: (item.owner_type != "platform", item.title.lower()))
+            return sorted(
+                items,
+                key=lambda item: (
+                    item.owner_type != "platform",
+                    -item.created_at.timestamp(),
+                    item.title.lower(),
+                    str(item.id),
+                ),
+            )
         return self.store.student_materials(email)
 
     def student_has_material_access(self, email: str, material: TeachingMaterialRecord) -> bool:
