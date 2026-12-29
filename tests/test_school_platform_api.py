@@ -261,6 +261,23 @@ class SchoolPlatformApiTest(unittest.TestCase):
         response = self.client.get("/school-platform/api/admin/dashboard")
         self.assertEqual(response.status_code, 401)
 
+    def test_http_only_login_cookie_authenticates_api_requests(self) -> None:
+        login_response = self.client.post(
+            "/school-platform/login",
+            data={
+                "email": "manager@jls.local",
+                "password": "manager123",
+                "next": "/school-platform/admin",
+            },
+            follow_redirects=False,
+        )
+        self.assertEqual(login_response.status_code, 303)
+        self.assertIn("school_platform_access_token", login_response.cookies)
+
+        me_response = self.client.get("/school-platform/api/auth/me")
+        self.assertEqual(me_response.status_code, 200)
+        self.assertEqual(me_response.json()["data"]["email"], "manager@jls.local")
+
     def test_trial_booking_creates_lead(self) -> None:
         headers = self.login_headers()
         before = self.client.get("/school-platform/api/leads", headers=headers).json()["data"]

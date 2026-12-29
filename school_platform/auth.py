@@ -4,7 +4,7 @@ import secrets
 from dataclasses import dataclass
 from uuid import UUID
 
-from fastapi import Depends, HTTPException, status
+from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from school_platform.schemas import AuthSessionResponse, AuthUserResponse, UserAccount
@@ -63,8 +63,17 @@ class AuthService:
 auth_service = AuthService()
 
 
-def get_current_user(credentials: HTTPAuthorizationCredentials | None = Depends(security)) -> UserAccount:
-    token = credentials.credentials if credentials else None
+def _request_token(request: Request, credentials: HTTPAuthorizationCredentials | None) -> str | None:
+    if credentials is not None:
+        return credentials.credentials
+    return request.cookies.get("school_platform_access_token")
+
+
+def get_current_user(
+    request: Request,
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> UserAccount:
+    token = _request_token(request, credentials)
     return auth_service.current_user(token)
 
 
@@ -79,7 +88,11 @@ def require_roles(*roles: str):
     return dependency
 
 
-def current_token(credentials: HTTPAuthorizationCredentials | None = Depends(security)) -> str:
-    if credentials is None:
+def current_token(
+    request: Request,
+    credentials: HTTPAuthorizationCredentials | None = Depends(security),
+) -> str:
+    token = _request_token(request, credentials)
+    if token is None:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Authentication required")
-    return credentials.credentials
+    return token
