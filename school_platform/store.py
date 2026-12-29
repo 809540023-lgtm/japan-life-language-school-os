@@ -1202,7 +1202,15 @@ class SchoolPlatformStore:
             items = [item for item in items if item.owner_type == owner_type]
         if not include_archived:
             items = [item for item in items if item.status != "archived"]
-        return sorted(items, key=lambda item: (item.owner_type != "platform", item.title.lower()))
+        return sorted(
+            items,
+            key=lambda item: (
+                item.owner_type != "platform",
+                -item.created_at.timestamp(),
+                item.title.lower(),
+                str(item.id),
+            ),
+        )
 
     def create_teaching_material(self, payload: TeachingMaterialUpsertRequest) -> TeachingMaterialRecord:
         self.get_course(payload.course_slug)
@@ -1250,7 +1258,15 @@ class SchoolPlatformStore:
             and item.course_slug in course_slugs
             and (item.class_id is None or item.class_id in class_ids)
         ]
-        return sorted(items, key=lambda item: (item.owner_type != "platform", item.title.lower()))
+        return sorted(
+            items,
+            key=lambda item: (
+                item.owner_type != "platform",
+                -item.created_at.timestamp(),
+                item.title.lower(),
+                str(item.id),
+            ),
+        )
 
     def course_content_snapshot(self, course_slug: str) -> CourseContentSnapshot:
         course = self.get_course(course_slug)

@@ -2757,6 +2757,186 @@ def _page_shell(title: str, body: str) -> str:
             .gateway-primary-grid {{ grid-template-columns: 1fr; }}
             .gateway-primary-card {{ min-height: 150px; }}
           }}
+          /* Final product layer: one visual language across public, student, teacher and admin surfaces. */
+          :root {{
+            --bg: #effbfa;
+            --bg-deep: #d9f2ef;
+            --paper: rgba(255,255,255,.84);
+            --paper-strong: #ffffff;
+            --paper-muted: rgba(241,251,250,.94);
+            --ink: #12333a;
+            --muted: #58747a;
+            --line: rgba(22,92,98,.14);
+            --line-strong: rgba(22,92,98,.26);
+            --accent: #168b88;
+            --accent-strong: #0d6867;
+            --accent-soft: rgba(22,139,136,.12);
+            --forest: #123f4a;
+            --forest-strong: #0a2c35;
+            --forest-soft: rgba(18,63,74,.1);
+            --gold: #d2a34a;
+            --gold-soft: rgba(210,163,74,.16);
+            --ok: #16815d;
+            --warn: #b66d1d;
+            --danger: #b6404b;
+            --shadow-lg: 0 30px 80px rgba(12,64,72,.13);
+            --shadow-md: 0 18px 42px rgba(12,64,72,.10);
+            --shadow-sm: 0 10px 24px rgba(12,64,72,.08);
+          }}
+          html {{ scroll-behavior: smooth; }}
+          body {{
+            background:
+              radial-gradient(circle at 4% 2%, rgba(129,216,208,.34), transparent 25%),
+              radial-gradient(circle at 92% 8%, rgba(210,163,74,.17), transparent 22%),
+              linear-gradient(180deg, #fbffff 0%, var(--bg) 48%, var(--bg-deep) 100%);
+            color: var(--ink);
+            line-height: 1.7;
+          }}
+          body::before {{
+            background-image:
+              linear-gradient(rgba(255,255,255,.34) 1px, transparent 1px),
+              linear-gradient(90deg, rgba(255,255,255,.25) 1px, transparent 1px);
+            background-size: 42px 42px;
+            opacity: .7;
+          }}
+          a {{ color: var(--accent-strong); }}
+          a:hover {{ color: var(--forest); }}
+          a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {{
+            outline: 3px solid rgba(22,139,136,.36);
+            outline-offset: 3px;
+          }}
+          .wrap {{ max-width: 1480px; padding: 22px 28px 84px; }}
+          .topbar {{
+            top: 14px;
+            margin-bottom: 28px;
+            padding: 14px 18px;
+            border: 1px solid rgba(255,255,255,.84);
+            border-radius: 24px;
+            background: rgba(255,255,255,.76);
+            box-shadow: var(--shadow-md);
+          }}
+          .brand-mark {{
+            width: 54px;
+            height: 54px;
+            border-radius: 18px;
+            background: linear-gradient(145deg, #81d8d0, #168b88 56%, #123f4a);
+            box-shadow: 0 14px 30px rgba(22,139,136,.24);
+          }}
+          .brand-link {{ color: var(--forest); letter-spacing: .12em; }}
+          .brand-subtitle {{ color: var(--forest); font-weight: 800; }}
+          .brand-caption {{ color: var(--muted); }}
+          .signal-strip {{ gap: 8px; }}
+          .signal-pill, .utility-pill, .lang-pill {{
+            border-color: var(--line);
+            box-shadow: 0 5px 14px rgba(12,64,72,.05);
+          }}
+          .signal-pill {{
+            color: var(--forest);
+            background: rgba(255,255,255,.9);
+            padding: 10px 15px;
+          }}
+          .signal-pill:hover, .signal-pill.active {{
+            color: var(--forest-strong);
+            background: linear-gradient(135deg, #d9f7f4, #a9e4df);
+            border-color: rgba(22,139,136,.28);
+            transform: translateY(-1px);
+          }}
+          .utility-pill {{ background: var(--accent-soft); color: var(--forest); }}
+          .utility-pill:hover {{ background: rgba(129,216,208,.32); }}
+          .layout {{ grid-template-columns: 286px minmax(0, 1fr); gap: 24px; }}
+          .rail {{ gap: 16px; }}
+          .rail-card, .card, .feature-tile, .route-card, .journey-card, .command-card, .entry-quick-card, .focus-card, .lane-card, .schedule-card {{
+            border: 1px solid rgba(255,255,255,.82);
+            background: var(--paper);
+            box-shadow: var(--shadow-sm);
+          }}
+          .rail-card {{ border-radius: 22px; padding: 20px; }}
+          .rail-card h3 {{ color: var(--forest); font-size: 19px; line-height: 1.45; }}
+          .rail-card p, .nav-link-note, .section-subtitle, .hero-note-detail {{ color: var(--muted); }}
+          .nav-list {{ padding: 14px; }}
+          .nav-link {{ border-color: var(--line); background: rgba(255,255,255,.7); border-radius: 15px; }}
+          .nav-link:hover {{ border-color: rgba(22,139,136,.28); background: #effbfa; transform: translateX(2px); }}
+          .nav-link.active {{ background: linear-gradient(135deg, #d9f7f4, #bceee9); border-color: rgba(22,139,136,.30); box-shadow: 0 10px 20px rgba(22,139,136,.10); }}
+          .content {{ min-width: 0; }}
+          .hero, .section {{ border-color: rgba(255,255,255,.82); background: var(--paper); box-shadow: var(--shadow-sm); }}
+          .hero {{ border-radius: 28px; padding: 34px; }}
+          .hero h1, .home-hero h1, .gateway-hero h1 {{ color: var(--forest); letter-spacing: -.03em; }}
+          .hero p, .home-lead, .gateway-hero-copy {{ color: var(--muted); max-width: 760px; }}
+          .eyebrow, .label, .route-label, .portal-nav-kicker, .journey-step {{ color: var(--accent-strong); }}
+          .btn {{
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 44px;
+            padding: 10px 18px;
+            border-radius: 13px;
+            border: 1px solid rgba(22,139,136,.22);
+            background: linear-gradient(135deg, #168b88, #0d6867);
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 10px 20px rgba(22,139,136,.16);
+            transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+          }}
+          .btn:hover {{ color: #fff; filter: brightness(1.04); transform: translateY(-2px); box-shadow: 0 14px 26px rgba(22,139,136,.22); }}
+          .btn.alt {{ color: var(--forest); background: #fff; border-color: var(--line-strong); box-shadow: none; }}
+          .btn.alt:hover {{ color: var(--forest); background: #effbfa; box-shadow: 0 8px 18px rgba(12,64,72,.08); }}
+          input, select, textarea {{
+            width: 100%;
+            border: 1px solid var(--line-strong);
+            border-radius: 12px;
+            background: rgba(255,255,255,.9);
+            color: var(--ink);
+            padding: 11px 13px;
+            min-height: 44px;
+          }}
+          textarea {{ min-height: 112px; resize: vertical; }}
+          input::placeholder, textarea::placeholder {{ color: #789095; }}
+          .field {{ gap: 7px; }}
+          .field label, .label {{ font-weight: 800; color: var(--forest); }}
+          .chip {{ border-color: var(--line); background: var(--accent-soft); color: var(--accent-strong); font-weight: 700; }}
+          .stat, .data-point, .mini-kpi {{ border-color: var(--line); background: rgba(255,255,255,.72); }}
+          .stat .value, .data-point strong, .mini-kpi strong {{ color: var(--forest); }}
+          .portal-nav-grid, .route-grid, .feature-grid, .entry-quick-grid {{ gap: 16px; }}
+          .portal-nav-card, .gateway-link, .route-card {{ border-color: var(--line); background: rgba(255,255,255,.78); }}
+          .portal-nav-card:hover, .gateway-link:hover, .route-card:hover {{ border-color: rgba(22,139,136,.30); background: #effbfa; transform: translateY(-3px); box-shadow: var(--shadow-md); }}
+          .portal-nav-card strong, .route-card h3, .feature-tile h3 {{ color: var(--forest); }}
+          .entry-table-wrap {{ overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: rgba(255,255,255,.76); }}
+          .entry-table {{ min-width: 700px; }}
+          .entry-table th {{ background: #d9f7f4; color: var(--forest); }}
+          .entry-table td {{ border-color: var(--line); }}
+          .status.completed {{ color: var(--ok); background: rgba(22,129,93,.12); }}
+          .status.in_progress {{ color: var(--warn); background: rgba(182,109,29,.12); }}
+          .status.planned {{ color: var(--muted); background: rgba(88,116,122,.12); }}
+          .error {{ color: var(--danger); background: rgba(182,64,75,.08); border: 1px solid rgba(182,64,75,.18); border-radius: 12px; padding: 12px 14px; }}
+          .home-shell .home-hero, .gateway-hero {{ background: linear-gradient(135deg, rgba(255,255,255,.94), rgba(217,247,244,.88)); }}
+          .home-shell .command-board, .gateway-map {{ border-color: var(--line); background: rgba(18,63,74,.96); }}
+          .home-shell .command-card {{ background: rgba(255,255,255,.94); }}
+          .home-shell .command-card:hover {{ border-color: rgba(129,216,208,.6); }}
+          @media (max-width: 1080px) {{
+            .layout {{ grid-template-columns: 1fr; }}
+            .rail {{ display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }}
+            .rail .nav-list {{ grid-column: 1 / -1; order: -1; }}
+            .topbar {{ position: relative; top: auto; }}
+          }}
+          @media (max-width: 720px) {{
+            .wrap {{ padding: 12px 14px 54px; }}
+            .topbar {{ align-items: flex-start; flex-direction: column; border-radius: 20px; padding: 14px; }}
+            .topbar-actions {{ width: 100%; justify-content: flex-start; }}
+            .signal-strip {{ width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }}
+            .signal-pill {{ padding: 10px 8px; font-size: 12px; text-align: center; }}
+            .utility-pill, .lang-pill {{ font-size: 12px; padding: 9px 11px; }}
+            .rail {{ display: block; }}
+            .rail-card {{ margin-bottom: 14px; }}
+            .hero {{ padding: 24px 18px; border-radius: 22px; }}
+            .hero h1, .home-hero h1, .gateway-hero h1 {{ font-size: clamp(30px, 8vw, 44px); }}
+            .grid.two, .grid.three, .stat-grid, .feature-grid, .route-grid, .portal-nav-grid {{ grid-template-columns: 1fr; }}
+            .actions {{ display: grid; grid-template-columns: 1fr; }}
+            .actions .btn {{ width: 100%; }}
+            .section {{ padding: 20px 16px; }}
+          }}
+          @media (prefers-reduced-motion: reduce) {{
+            *, *::before, *::after {{ scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }}
+          }}
         </style>
       </head>
       <body>
